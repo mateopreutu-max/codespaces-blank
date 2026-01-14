@@ -1,0 +1,206 @@
+!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Educație Arduino</title>
+<style>
+/* -------------------- STYLE -------------------- */
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f1f3f4;
+    color: #202124;
+}
+header {
+    background: #1a73e8;
+    padding: 15px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+nav a {
+    color: white;
+    margin-right: 18px;
+    text-decoration: none;
+    font-weight: 500;
+}
+nav a:hover {
+    text-decoration: underline;
+}
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+}
+h1, h2, h3 {
+    color: #1a73e8;
+}
+code {
+    background: #f1f3f4;
+    padding: 10px;
+    display: block;
+    border-radius: 6px;
+    white-space: pre-wrap;
+    margin: 15px 0;
+}
+footer {
+    text-align: center;
+    color: #5f6368;
+    padding: 20px;
+    margin-top: 20px;
+}
+section {
+    margin-bottom: 50px;
+}
+/* Smooth scroll pentru linkurile interne */
+html {
+  scroll-behavior: smooth;
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<a href="#acasa">Acasă</a>
+<a href="#arduino">Arduino</a>
+<a href="#instalare">Instalare</a>
+<a href="#cod">Cod</a>
+<a href="#pini">Pini & Fire</a>
+<a href="#proiecte">Proiecte</a>
+</nav>
+</header>
+
+<!-- ================= ACASA ================= -->
+<section id="acasa" class="container">
+<h1>Educație Arduino – De la ZERO</h1>
+<p>Bine ai venit! Acest site te ajută să înveți Arduino pas cu pas: ce este, ce aplicații îți trebuie, cum arată codul, ce face fiecare pin și cum legi componentele corect.</p>
+<ul>
+<li>Instalarea Arduino IDE</li>
+<li>Structura unui program Arduino</li>
+<li>Explicația pinilor</li>
+<li>Legarea componentelor</li>
+<li>Proiecte reale</li>
+</ul>
+</section>
+
+<!-- ================= ARDUINO ================= -->
+<section id="arduino" class="container">
+<h2>Ce este Arduino?</h2>
+<p>Arduino este o platformă open-source formată dintr-o placă electronică și un mediu de programare, folosită pentru proiecte electronice.</p>
+<h3>La ce se folosește?</h3>
+<ul>
+<li>LED-uri și lumini</li>
+<li>Senzori (temperatură, lumină, distanță)</li>
+<li>Roboți</li>
+<li>Automatizări</li>
+</ul>
+</section>
+
+<!-- ================= INSTALARE ================= -->
+<section id="instalare" class="container">
+<h2>Ce aplicații trebuie instalate</h2>
+<h3>Arduino IDE</h3>
+<p>Arduino IDE este programul în care scrii și trimiți codul către placă.</p>
+<h3>Pași pentru instalare:</h3>
+<ol>
+<li>Descarcă Arduino IDE de pe site oficial.</li>
+<li>Instalează programul.</li>
+<li>Conectează placa Arduino prin cablu USB.</li>
+<li>Selectează Board-ul (ex. Arduino Uno) și Port-ul corect.</li>
+<li>Testează exemplul Blink pentru a verifica conexiunea.</li>
+</ol>
+</section>
+
+<!-- ================= COD ================= -->
+<section id="cod" class="container">
+<h2>Structura unui cod Arduino</h2>
+<p>Un program Arduino are două funcții principale: <b>setup()</b> și <b>loop()</b>.</p>
+
+<h3>Exemplu cod LED simplu:</h3>
+<code>
+void setup() {
+  pinMode(13, OUTPUT); // setează pinul 13 ca ieșire
+}
+
+void loop() {
+  digitalWrite(13, HIGH); // aprinde LED
+  delay(1000);             // așteaptă 1 secundă
+  digitalWrite(13, LOW);  // stinge LED
+  delay(1000);             // așteaptă 1 secundă
+}
+</code>
+
+<h3>Explicație:</h3>
+<ul>
+<li><b>setup()</b> – rulează o singură dată la pornirea plăcii.</li>
+<li><b>loop()</b> – rulează continuu cât placa e alimentată.</li>
+<li><b>pinMode()</b> – definește dacă un pin e INPUT sau OUTPUT.</li>
+<li><b>digitalWrite()</b> – setează pinul HIGH (5V) sau LOW (0V).</li>
+<li><b>delay()</b> – face o pauză în milisecunde.</li>
+</ul>
+</section>
+
+<!-- ================= PINI & FIRE ================= -->
+<section id="pini" class="container">
+<h2>Explicația pinilor și legarea firelor</h2>
+<p>Arduino Uno are:</p>
+<ul>
+<li>14 pini digitali (0-13)</li>
+<li>6 pini analogici (A0-A5)</li>
+<li>5V, 3.3V, GND pentru alimentare</li>
+</ul>
+
+<h3>Exemplu legare LED:</h3>
+<ul>
+<li>Pin 13 → Rezistență 220Ω → Anod LED → Catod LED → GND</li>
+<li>Pin 5V → alimentare senzori</li>
+<li>GND → împământare componente</li>
+</ul>
+
+<h3>Schema simplă:</h3>
+<p>LED-ul trebuie să aibă catodul la GND și anodul la pinul definit. Rezistența protejează LED-ul de ardere.</p>
+</section>
+
+<!-- ================= PROIECTE ================= -->
+<section id="proiecte" class="container">
+<h2>Proiecte Arduino de început</h2>
+<h3>1. Blink LED</h3>
+<p>Aprinde și stinge un LED la intervale de 1 secundă. Codul e deja prezent în secțiunea Cod.</p>
+
+<h3>2. Senzor lumină</h3>
+<p>Citește valorile de la un fotoresistor și aprinde un LED când e întuneric.</p>
+
+<code>
+int LDR = A0;
+int LED = 13;
+void setup() { pinMode(LED, OUTPUT); Serial.begin(9600); }
+void loop() {
+  int lumina = analogRead(LDR);
+  Serial.println(lumina);
+  if(lumina < 300) digitalWrite(LED,HIGH);
+  else digitalWrite(LED,LOW);
+  delay(500);
+}
+</code>
+
+<h3>3. Buton și LED</h3>
+<p>Apasă butonul → LED aprins.</p>
+
+<code>
+int button = 2;
+int led = 13;
+void setup() { pinMode(button, INPUT_PULLUP); pinMode(led, OUTPUT); }
+void loop() {
+  if(digitalRead(button) == LOW) digitalWrite(led,HIGH);
+  else digitalWrite(led,LOW);
+}
+</code>
+</section>
+
+<footer>© 2026 Educație Arduino</footer>
+
+</body>
+</html>
